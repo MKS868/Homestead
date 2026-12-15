@@ -13,6 +13,7 @@
 package com.homestead.launcher;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -61,7 +62,14 @@ public class AmazonActivity extends Activity {
         }
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
-            c.startActivity(i);
+            try {
+                c.startActivity(i);
+            } catch (ActivityNotFoundException e) {
+                // Fire OS 7 has no AppstoreLauncherActivity: there the store has a home of its own.
+                if (!"appstore".equals(target)) throw e;
+                c.startActivity(new Intent().setClassName(AppModel.APPSTORE_PKG, AppModel.APPSTORE_HOME)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            }
         } catch (Throwable t) {
             Log.w(TAG, "could not open Amazon's " + target + ": " + t);
             Toast.makeText(c, "Could not open it: " + t.getMessage(), Toast.LENGTH_LONG).show();
