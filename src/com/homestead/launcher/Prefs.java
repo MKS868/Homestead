@@ -171,6 +171,18 @@ public final class Prefs {
         sp(c).edit().putBoolean(K_HOME_REDIRECT, v).apply();
     }
 
+    /**
+     * Other launchers' accessibility watchers (":"-joined) that AmazonActivity switched off so
+     * Amazon's own screens can stay up; "" when none are paused. The next Home press restores them.
+     */
+    private static final String K_PAUSED_WATCHERS = "paused_watchers";
+    public static String pausedWatchers(Context c) {
+        return sp(c).getString(K_PAUSED_WATCHERS, "");
+    }
+    public static void setPausedWatchers(Context c, String v) {
+        sp(c).edit().putString(K_PAUSED_WATCHERS, v == null ? "" : v).commit();
+    }
+
     public static String lgHost(Context c) { return sp(c).getString(K_LG_HOST, null); }
     public static void setLgHost(Context c, String v) { sp(c).edit().putString(K_LG_HOST, v).apply(); }
     public static String lgKey(Context c) { return sp(c).getString(K_LG_KEY, null); }

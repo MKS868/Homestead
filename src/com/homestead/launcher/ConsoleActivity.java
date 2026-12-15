@@ -17,7 +17,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 /**
- * The PS5 tile for other launchers, started by the separate PS5 app (tools/ps5-app). Switches the LG TV
+ * The PS5 tile for other launchers, started by the separate PS5 app (tools/shortcut-apps). Switches the LG TV
  * to the PS5's input (LgTv, in the background) and closes straight away.
  */
 public class ConsoleActivity extends Activity {

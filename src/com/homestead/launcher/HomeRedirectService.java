@@ -295,6 +295,12 @@ public class HomeRedirectService extends AccessibilityService {
      * too; other uids, such as Settings during boot, do not.
      */
     private void onHomeKey(int uid) {
+        // Home after one of Amazon's screens was opened for another launcher: that launcher's
+        // watcher goes back on and, seeing Amazon's home in front, brings its own home back.
+        if ((uid == android.os.Process.SYSTEM_UID || uid == 0) && AmazonActivity.resumeOtherWatchers(this)) {
+            Log.i(TAG, "Home pressed: other launcher's watcher back on");
+            return;
+        }
         if (!Prefs.homeRedirect(this)) return;   // another launcher has the Home button
         // Fire OS 8 opens Settings by starting HOME from the settings app, then the
         // launcher's own settings page: not a Home press.
@@ -525,6 +531,8 @@ public class HomeRedirectService extends AccessibilityService {
             registerReceiver(pkgs, f);
         } catch (Throwable t) { }
         AdbBridge.init(this);
+        // A restart while Amazon's screen was open must not leave the other launcher switched off.
+        AmazonActivity.resumeOtherWatchers(this);
         bindWatcher();
         scheduleBootMaintenance();
         Log.i(TAG, "HomeRedirectService connected");

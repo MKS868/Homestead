@@ -49,11 +49,20 @@
     </activity>
 
     <!-- Switches the LG TV to the PS5 input and closes. Started by the separate PS5 app
-         (tools/ps5-app), so another launcher (Couch TV) can show the PS5 as an app of its own:
+         (tools/shortcut-apps), so another launcher (Couch TV) can show the PS5 as an app of its own:
          launchers list one entry per package. Exported for that; it only switches inputs. -->
     <activity android:name=".ConsoleActivity"
               android:exported="true"
               android:taskAffinity="com.homestead.launcher.console"
+              android:excludeFromRecents="true"
+              android:noHistory="true"
+              android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+
+    <!-- Opens Amazon's home or the Appstore with another launcher's watcher paused until the
+         next Home press. Started by the Amazon Home and Appstore shortcut apps (tools/shortcut-apps). -->
+    <activity android:name=".AmazonActivity"
+              android:exported="true"
+              android:taskAffinity="com.homestead.launcher.amazon"
               android:excludeFromRecents="true"
               android:noHistory="true"
               android:theme="@android:style/Theme.Translucent.NoTitleBar"/>

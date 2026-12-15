@@ -20,7 +20,7 @@ import javax.imageio.ImageIO;
  * Generates the launcher icon and the Leanback banner, so the art lives in source rather
  * than as binaries and matches the gradient HomeGrid draws (BL #6991C7 -> TR #A3BDED).
  *
- * Run:  java tools/MakeArt.java <outDir> [ps5]   (ps5: the PS5 app's art instead)
+ * Run:  java tools/MakeArt.java <outDir> [ps5|amazon|appstore]   (a shortcut app's art instead)
  */
 public final class MakeArt {
 
@@ -31,10 +31,10 @@ public final class MakeArt {
     public static void main(String[] a) throws Exception {
         File out = new File(a.length > 0 ? a[0] : ".");
         out.mkdirs();
-        if (a.length > 1 && a[1].equals("ps5")) {        // the separate PS5 app (tools/ps5-app)
-            ImageIO.write(ps5(192, 192, false), "png", new File(out, "ic_launcher.png"));
-            ImageIO.write(ps5(320, 180, true), "png", new File(out, "banner.png"));
-            System.out.println("wrote the PS5 app's ic_launcher.png and banner.png to " + out);
+        if (a.length > 1) {                             // a shortcut app's art (tools/shortcut-apps)
+            ImageIO.write(shortcut(a[1], 192, 192, false), "png", new File(out, "ic_launcher.png"));
+            ImageIO.write(shortcut(a[1], 320, 180, true), "png", new File(out, "banner.png"));
+            System.out.println("wrote the " + a[1] + " shortcut's ic_launcher.png and banner.png to " + out);
             return;
         }
         ImageIO.write(icon(192), "png", new File(out, "ic_launcher.png"));
@@ -160,5 +160,47 @@ public final class MakeArt {
         pad.subtract(new Area(new Ellipse2D.Float(bx - d / 2f, dy + d * 0.4f, d, d)));
         g.setColor(Color.WHITE);
         g.fill(pad);
+    }
+
+    /** A shortcut app's art: ps5 (the gamepad), amazon (a house) or appstore (a 2x2 grid). */
+    private static BufferedImage shortcut(String kind, int w, int h, boolean named) {
+        if (kind.equals("ps5")) return ps5(w, h, named);
+        boolean store = kind.equals("appstore");
+        String name = store ? "Appstore" : "Amazon";
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = img.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setPaint(new GradientPaint(0, 0, new Color(0x2B3A4F), w, h, new Color(0x121A26)));
+        float r = Math.min(w, h) * (named ? 0.06f : 0.22f);
+        g.fill(new RoundRectangle2D.Float(0, 0, w, h, r, r));
+        float s = h * (named ? 0.40f : 0.52f);
+        Font f = pick(Font.BOLD, h * 0.21f);
+        float tw = named ? g.getFontMetrics(f).stringWidth(name) : 0f;
+        float gap = named ? h * 0.09f : 0f;
+        float x = (w - (s + gap + tw)) / 2f, cy = h / 2f;
+        g.setColor(new Color(0xFF9900));
+        if (store) {
+            float c = s * 0.44f, sp = s * 0.12f;
+            for (int i = 0; i < 4; i++) {
+                g.fill(new RoundRectangle2D.Float(x + (i % 2) * (c + sp), cy - s / 2f + (i / 2) * (c + sp), c, c, c * 0.35f, c * 0.35f));
+            }
+        } else {
+            Path2D.Float roof = new Path2D.Float();
+            float hx = x + s / 2f, top = cy - s / 2f;
+            roof.moveTo(hx, top); roof.lineTo(x + s, cy - s * 0.04f); roof.lineTo(x, cy - s * 0.04f); roof.closePath();
+            Area house = new Area(roof);
+            house.add(new Area(new Rectangle2D.Float(x + s * 0.16f, cy - s * 0.06f, s * 0.68f, s * 0.56f)));
+            house.subtract(new Area(new RoundRectangle2D.Float(hx - s * 0.10f, cy + s * 0.16f, s * 0.20f, s * 0.34f, s * 0.08f, s * 0.08f)));
+            g.fill(house);
+        }
+        if (named) {
+            g.setColor(Color.WHITE);
+            g.setFont(f);
+            FontMetrics fm = g.getFontMetrics();
+            g.drawString(name, x + s + gap, cy + (fm.getAscent() - fm.getDescent()) / 2f);
+        }
+        g.dispose();
+        return img;
     }
 }
