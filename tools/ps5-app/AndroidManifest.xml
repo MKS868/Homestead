@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "PS5" as an app of its own, for launchers that list one entry per package (Couch TV).
+     It asks Homestead (which holds the LG TV pairing) to switch the TV to the PS5 input. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.homestead.ps5"
+    android:versionCode="1" android:versionName="1.0">
+
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+
+  <!-- Android 11+: Homestead must be visible to this app to start it. -->
+  <queries>
+    <package android:name="com.homestead.launcher"/>
+  </queries>
+
+  <application android:label="PS5"
+               android:icon="@drawable/ic_launcher"
+               android:banner="@drawable/banner"
+               android:allowBackup="false">
+    <activity android:name=".Ps5Activity"
+              android:exported="true"
+              android:excludeFromRecents="true"
+              android:noHistory="true"
+              android:theme="@android:style/Theme.Translucent.NoTitleBar">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

@@ -757,4 +757,9 @@
   <string name="set_disney_console">Passe sur la PS5</string>
   <string name="set_disney_app">Ouvre Disney+</string>
   <string name="set_disney_help">Le bouton Disney+ de la télécommande peut passer le téléviseur sur la PS5, quelques secondes après l\'appui (le Fire TV vérifie d\'abord que le téléviseur est sur sa propre entrée). La tuile PS5 doit être activée.</string>
+  <string name="set_home_key">Bouton Accueil</string>
+  <string name="set_home_key_ours">Ouvre Homestead</string>
+  <string name="set_home_key_other">Laissé à un autre écran d’accueil</string>
+  <string name="set_home_key_help">Laisse le bouton Accueil à une autre application d’accueil, comme Couch TV. Homestead reste actif en arrière-plan : le bouton Disney+ et l’application PS5 basculent toujours le téléviseur sur la PS5.</string>
+  <string name="console_off">Activez d’abord la tuile PS5 dans Homestead (Paramètres, tuile PS5).</string>
 </resources>

@@ -761,4 +761,9 @@
   <string name="set_disney_console">Schaltet auf PS5</string>
   <string name="set_disney_app">Öffnet Disney+</string>
   <string name="set_disney_help">Die Disney+-Taste der Fernbedienung kann den Fernseher stattdessen auf die PS5 umschalten, einige Sekunden nach dem Drücken (der Fire TV prüft zuerst, ob der Fernseher auf seinem eigenen Eingang ist). Die PS5-Kachel muss eingeschaltet sein.</string>
+  <string name="set_home_key">Home-Taste</string>
+  <string name="set_home_key_ours">Öffnet Homestead</string>
+  <string name="set_home_key_other">Einer anderen Startseite überlassen</string>
+  <string name="set_home_key_help">Überlässt die Home-Taste einer anderen Startseiten-App, etwa Couch TV. Homestead läuft im Hintergrund weiter, sodass die Disney+-Taste und die PS5-App den Fernseher weiterhin auf die PS5 umschalten.</string>
+  <string name="console_off">Schalte zuerst in Homestead die PS5-Kachel ein (Einstellungen, PS5-Kachel).</string>
 </resources>

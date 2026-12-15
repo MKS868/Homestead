@@ -141,6 +141,18 @@ public final class SettingsPanel {
         });
         p.addNote(c.getString(R.string.set_simple_note));
 
+        final Panel.Row homeKey = p.addRow(c.getString(R.string.set_home_key),
+                c.getString(Prefs.homeRedirect(c) ? R.string.set_home_key_ours : R.string.set_home_key_other),
+                null).asSwitch();
+        homeKey.setHelp(c.getString(R.string.set_home_key_help));
+        homeKey.cell.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                boolean n = !Prefs.homeRedirect(c);
+                Prefs.setHomeRedirect(c, n);
+                homeKey.setValue(c.getString(n ? R.string.set_home_key_ours : R.string.set_home_key_other));
+            }
+        });
+
         addConsole(c, host, p);
 
         p.addHeader(c.getString(R.string.set_system));

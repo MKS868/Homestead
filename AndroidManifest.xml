@@ -48,6 +48,16 @@
       </intent-filter>
     </activity>
 
+    <!-- Switches the LG TV to the PS5 input and closes. Started by the separate PS5 app
+         (tools/ps5-app), so another launcher (Couch TV) can show the PS5 as an app of its own:
+         launchers list one entry per package. Exported for that; it only switches inputs. -->
+    <activity android:name=".ConsoleActivity"
+              android:exported="true"
+              android:taskAffinity="com.homestead.launcher.console"
+              android:excludeFromRecents="true"
+              android:noHistory="true"
+              android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+
     <!-- Full-screen HDMI / passthrough viewer -->
     <activity android:name=".HdmiActivity"
               android:exported="false"

@@ -159,6 +159,18 @@ public final class Prefs {
         sp(c).edit().putBoolean(K_DISNEY_TO_CONSOLE, v).apply();
     }
 
+    /**
+     * Whether Home brings up Homestead. Off leaves the Home button to another launcher
+     * (couch-tv, say) while the service keeps running for the Disney+ button and the PS5.
+     */
+    private static final String K_HOME_REDIRECT = "home_redirect";
+    public static boolean homeRedirect(Context c) {
+        return sp(c).getBoolean(K_HOME_REDIRECT, true);
+    }
+    public static void setHomeRedirect(Context c, boolean v) {
+        sp(c).edit().putBoolean(K_HOME_REDIRECT, v).apply();
+    }
+
     public static String lgHost(Context c) { return sp(c).getString(K_LG_HOST, null); }
     public static void setLgHost(Context c, String v) { sp(c).edit().putString(K_LG_HOST, v).apply(); }
     public static String lgKey(Context c) { return sp(c).getString(K_LG_KEY, null); }

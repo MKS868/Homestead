@@ -20,7 +20,7 @@ import javax.imageio.ImageIO;
  * Generates the launcher icon and the Leanback banner, so the art lives in source rather
  * than as binaries and matches the gradient HomeGrid draws (BL #6991C7 -> TR #A3BDED).
  *
- * Run:  java tools/MakeArt.java <outDir>
+ * Run:  java tools/MakeArt.java <outDir> [ps5]   (ps5: the PS5 app's art instead)
  */
 public final class MakeArt {
 
@@ -31,6 +31,12 @@ public final class MakeArt {
     public static void main(String[] a) throws Exception {
         File out = new File(a.length > 0 ? a[0] : ".");
         out.mkdirs();
+        if (a.length > 1 && a[1].equals("ps5")) {        // the separate PS5 app (tools/ps5-app)
+            ImageIO.write(ps5(192, 192, false), "png", new File(out, "ic_launcher.png"));
+            ImageIO.write(ps5(320, 180, true), "png", new File(out, "banner.png"));
+            System.out.println("wrote the PS5 app's ic_launcher.png and banner.png to " + out);
+            return;
+        }
         ImageIO.write(icon(192), "png", new File(out, "ic_launcher.png"));
         ImageIO.write(banner(320, 180), "png", new File(out, "banner.png"));
         System.out.println("wrote ic_launcher.png (192x192) and banner.png (320x180) to " + out);
@@ -109,5 +115,50 @@ public final class MakeArt {
 
         g.setColor(Color.WHITE);
         g.fill(house);
+    }
+
+    /** The PS5 app's art: a gamepad (and the name, on the banner) on AppArt's console blue. */
+    private static BufferedImage ps5(int w, int h, boolean named) {
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = img.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setPaint(new GradientPaint(0, 0, new Color(0x2D6BE0), w, h, new Color(0x0A1B52)));
+        float r = Math.min(w, h) * (named ? 0.06f : 0.22f);
+        g.fill(new RoundRectangle2D.Float(0, 0, w, h, r, r));
+
+        float s = h * (named ? 0.42f : 0.56f);                 // gamepad width
+        Font f = pick(Font.BOLD, h * 0.30f);
+        float tw = named ? g.getFontMetrics(f).stringWidth("PS5") : 0f;
+        float gap = named ? h * 0.10f : 0f;
+        float x = (w - (s + gap + tw)) / 2f, cy = h / 2f;
+        gamepad(g, x, cy, s);
+        if (named) {
+            g.setColor(Color.WHITE);
+            g.setFont(f);
+            FontMetrics fm = g.getFontMetrics();
+            g.drawString("PS5", x + s + gap, cy + (fm.getAscent() - fm.getDescent()) / 2f);
+        }
+        g.dispose();
+        return img;
+    }
+
+    /** A filled gamepad s wide, left edge at x, centred on cy: body, two grips, keys cut out. */
+    private static void gamepad(Graphics2D g, float x, float cy, float s) {
+        float bh = s * 0.42f;
+        Area pad = new Area(new RoundRectangle2D.Float(x + s * 0.08f, cy - bh / 2f, s * 0.84f, bh, bh * 0.8f, bh * 0.8f));
+        float gw = s * 0.30f, gh = s * 0.52f;
+        pad.add(new Area(new Ellipse2D.Float(x, cy - bh * 0.30f, gw, gh)));
+        pad.add(new Area(new Ellipse2D.Float(x + s - gw, cy - bh * 0.30f, gw, gh)));
+        float k = s * 0.055f, dx = x + s * 0.28f, dy = cy - bh * 0.05f;   // d-pad
+        pad.subtract(new Area(new Rectangle2D.Float(dx - k * 1.5f, dy - k / 2f, k * 3f, k)));
+        pad.subtract(new Area(new Rectangle2D.Float(dx - k / 2f, dy - k * 1.5f, k, k * 3f)));
+        float bx = x + s * 0.72f, d = k * 1.1f;                            // face buttons
+        pad.subtract(new Area(new Ellipse2D.Float(bx - d * 1.4f, dy - d / 2f, d, d)));
+        pad.subtract(new Area(new Ellipse2D.Float(bx + d * 0.4f, dy - d / 2f, d, d)));
+        pad.subtract(new Area(new Ellipse2D.Float(bx - d / 2f, dy - d * 1.4f, d, d)));
+        pad.subtract(new Area(new Ellipse2D.Float(bx - d / 2f, dy + d * 0.4f, d, d)));
+        g.setColor(Color.WHITE);
+        g.fill(pad);
     }
 }

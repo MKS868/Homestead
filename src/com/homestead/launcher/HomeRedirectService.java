@@ -295,6 +295,7 @@ public class HomeRedirectService extends AccessibilityService {
      * too; other uids, such as Settings during boot, do not.
      */
     private void onHomeKey(int uid) {
+        if (!Prefs.homeRedirect(this)) return;   // another launcher has the Home button
         // Fire OS 8 opens Settings by starting HOME from the settings app, then the
         // launcher's own settings page: not a Home press.
         if (isSettingsUid(uid)) {
@@ -498,7 +499,7 @@ public class HomeRedirectService extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
-        if (home != null) return;               // guard against a second connect
+        if (instance == this) return;           // guard against a second connect
         instance = this;
         Lang.apply(this);
         Prefs.setHomeOffByUser(this, false);
@@ -509,8 +510,9 @@ public class HomeRedirectService extends AccessibilityService {
             if (tvInputs != null) tvInputs.registerCallback(inputWatch, handler);
         } catch (Throwable t) { }
         try {
-            home = buildGrid();
-            Log.i(TAG, "grid pre-built");
+            // With Home left to another launcher the grid is built only if Home comes back.
+            if (Prefs.homeRedirect(this)) home = buildGrid();
+            Log.i(TAG, home != null ? "grid pre-built" : "Home left to another launcher");
         } catch (Throwable t) {
             Log.w(TAG, "grid pre-build failed: " + t);
         }
@@ -876,6 +878,7 @@ public class HomeRedirectService extends AccessibilityService {
             return;
         }
 
+        if (!Prefs.homeRedirect(this)) return;   // another launcher has the Home button
         long now = SystemClock.elapsedRealtime();
         if (now < suspendUntil || now < settingsUntil) return;
 

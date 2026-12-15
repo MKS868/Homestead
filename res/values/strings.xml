@@ -761,4 +761,9 @@
   <string name="set_disney_console">Switches to PS5</string>
   <string name="set_disney_app">Opens Disney+</string>
   <string name="set_disney_help">The remote\'s Disney+ button can switch the TV to the PS5 instead, a few seconds after it is pressed (Fire TV first checks the TV is on its own input). Needs the PS5 tile on.</string>
+  <string name="set_home_key">Home button</string>
+  <string name="set_home_key_ours">Opens Homestead</string>
+  <string name="set_home_key_other">Left to another home app</string>
+  <string name="set_home_key_help">Leave the Home button to another home app, such as Couch TV. Homestead keeps running in the background, so the Disney+ button and the PS5 app still switch the TV to the PS5. Only one home app should take the Home button at a time.</string>
+  <string name="console_off">Turn the PS5 tile on in Homestead first (Settings, PS5 tile).</string>
 </resources>
